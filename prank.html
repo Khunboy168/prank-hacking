@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM OVERRIDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Khmer OS Content';
+            src: url('KhmerOS_content.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Share Tech Mono', monospace;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* --- SCREEN 1: TERMINAL --- */
+        #terminal-screen {
+            width: 90%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+        }
+        #console {
+            flex-grow: 1;
+            overflow-y: auto;
+            text-shadow: 0 0 5px #0f0;
+            font-size: 14px;
+            scroll-behavior: smooth;
+        }
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 255, 0, 0.3);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        /* --- SCREEN 2: BUTTON --- */
+        #unlock-screen {
+            display: none; /* Hidden by default */
+            text-align: center;
+            z-index: 20;
+        }
+        .glitch-btn {
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Share Tech Mono', monospace;
+            cursor: pointer;
+            box-shadow: 0 0 10px #0f0;
+            text-transform: uppercase;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 10px #0f0; }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px #0f0; }
+            100% { transform: scale(1); box-shadow: 0 0 10px #0f0; }
+        }
+
+        /* --- SCREEN 3: RESULT --- */
+        #result-screen {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+            color: #fff;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+            border: 2px solid #0f0;
+            box-shadow: 0 0 15px #0f0;
+        }
+        iframe {
+            width: 100%;
+            height: 300px;
+            display: block;
+        }
+
+        .message {
+            font-family: 'Khmer OS Content', 'Moul', cursive;
+            font-size: 2rem;
+            color: #ff0055; 
+            text-align: center;
+            margin: 30px 0;
+            text-shadow: 
+                0 0 5px #ff0055,
+                0 0 10px #ff0055,
+                0 0 20px #ff0055,
+                0 0 40px #ff0088;
+            font-weight: normal;
+            line-height: 1.5;
+            animation: text-flicker 3s infinite alternate;
+        }
+
+        @keyframes text-flicker {
+            0% { opacity: 1; text-shadow: 0 0 10px #ff0055; }
+            50% { opacity: 0.8; text-shadow: 0 0 20px #ff0055, 0 0 30px #ff0088; }
+            100% { opacity: 1; text-shadow: 0 0 10px #ff0055; }
+        }
+
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #0f0;
+            padding: 15px;
+            text-decoration: none;
+            color: #0f0;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            background: rgba(0, 255, 0, 0.2);
+            transform: translateX(10px);
+            box-shadow: -5px 0 10px #0f0;
+        }
+        .card::before {
+            content: '>';
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 50px;
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .red-alert { color: red; border-color: red; box-shadow: 0 0 10px red; }
+    </style>
+</head>
+<body>
+
+    <div class="scan-line"></div>
+
+    <!-- TERMINAL SIMULATION -->
+    <div id="terminal-screen">
+        <h1 style="border-bottom: 1px solid #0f0;">> SYSTEM_OVERRIDE_V2.0</h1>
+        <div id="console"></div>
+    </div>
+
+    <!-- UNLOCK BUTTON (For Audio) -->
+    <div id="unlock-screen">
+        <h1 style="color: red; text-shadow: 0 0 10px red;">ACCESS GRANTED</h1>
+        <p>Encrypted data found.</p>
+        <button class="glitch-btn" onclick="revealPrank()">DECRYPT FILES</button>
+    </div>
+
+    <!-- FINAL RESULT -->
+    <div id="result-screen">
+        <h2 style="color: #0f0;">> SURPRISE_PACKET.exe</h2>
+        
+        <!-- YOUTUBE VIDEO -->
+        <div class="video-container">
+            <!-- Starting at 40s, Autoplay enable -->
+            <iframe id="vid" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="message">
+            កុំស្រលាញ់គេម្នាក់ឯង ហត់ណាស់ 💔
+        </div>
+
+        <!-- COMMUNITY LINKS -->
+        <div class="card-container">
+            <a href="https://t.me/+QebbwxVo1j8xYWRl" target="_blank" class="card">
+                <div>
+                    <strong>JOIN: Full Stack Web</strong><br>
+                    <small>Automation & Coding Group</small>
+                </div>
+            </a>
+            <a href="https://t.me/+QSd3zbO6SghiNmFl" target="_blank" class="card">
+                <div>
+                    <strong>JOIN: CyberSec & Ethical Hacking</strong><br>
+                    <small>Learn to protect yourself</small>
+                </div>
+            </a>
+            <a href="https://t.me/Khunpsk_bot" target="_blank" class="card">
+                <div>
+                    <strong>CHAT: Khmer Smart AI</strong><br>
+                    <small>Ask anything tailored to you</small>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            សូមអរគុណ (Thank You)
+        </footer>
+    </div>
+
+    <script>
+        // --- CONFIG ---
+        const youtubeId = "m_XUClQCOUc";
+        const startTime = 40; 
+        
+        // --- HACKING SIMULATION ---
+        const consoleDiv = document.getElementById('console');
+        const messages = [
+            "Connecting to target device...",
+            "Bypassing firewall (Port 80)...",
+            "Root access: GRANTED.",
+            "Downloading user data...",
+            " accessing /DCIM/Camera...",
+            " accessing /Messages/SMS...",
+            "Encrypting local files...",
+            "Uploading to server 192.168.X.X...",
+            "Installing payload...",
+            "Cleaning up traces...",
+            "SUCCESS."
+        ];
+        
+        let i = 0;
+        function runTerminal() {
+            if (i < messages.length) {
+                const p = document.createElement('div');
+                p.textContent = `> ${messages[i]}`;
+                consoleDiv.appendChild(p);
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                i++;
+                // Simulating download speed variance
+                setTimeout(runTerminal, Math.random() * 800 + 200);
+            } else {
+                // Done
+                setTimeout(showUnlockScreen, 1000);
+            }
+        }
+
+        function showUnlockScreen() {
+            document.getElementById('terminal-screen').classList.add('hidden');
+            document.getElementById('unlock-screen').style.display = 'block';
+            document.body.style.backgroundColor = "#110000"; // Dark red ominous bg
+        }
+
+        function revealPrank() {
+            document.getElementById('unlock-screen').style.display = 'none';
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.style.display = 'flex';
+            document.body.style.backgroundColor = "#000";
+            document.body.style.overflow = "auto"; // Allow scrolling now
+
+            // Set Video Source with Autoplay only WHEN clicked (browsers allow this)
+            const iframe = document.getElementById('vid');
+            // 'autoplay=1' and 'mute=0' works best after a user interaction
+            iframe.src = `https://www.youtube.com/embed/${youtubeId}?start=${startTime}&autoplay=1&rel=0`;
+        }
+
+        // Start
+        setTimeout(runTerminal, 500);
+    </script>
+</body>
+</html>
